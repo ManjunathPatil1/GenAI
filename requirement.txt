@@ -1,0 +1,3 @@
+pip install langchain
+pip install langchain-google-genai
+pip install langchain_ollama

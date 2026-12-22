@@ -1,0 +1,12 @@
+Text Extraction
+Remove HTML tags
+Remove URLs
+lowercase
+Expand Contractions
+remove Emojis
+correct spelling
+remove punctuation
+remove extra whitespace
+remove duplicate content
+tokenization(converts text into tokens(small parts))
+Lemmatization/Stemming
