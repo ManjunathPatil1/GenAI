@@ -62,18 +62,50 @@ class TextNormalization:
     def tokenize(self) -> str:
         import nltk
         from nltk.tokenize import word_tokenize,sent_tokenize
-        option = input('''
-                    select option 
-                    1.word 
-                    2.sent''')
-        if option == 'word':
-            self.data = word_tokenize(self.data)
-        elif option == 'sent':
-            self.data = sent_tokenize(self.data)
-        else:
-            print('Invalid option')
-        
-    
+        try:
+            option = int(input('''
+                        select option 
+                        1.word - 1
+                        2.sent - 2'''))
+            if option == 1:
+                self.data = word_tokenize(self.data)
+            elif option == 2:
+                self.data = sent_tokenize(self.data)
+            else:
+                raise ValueError('invalid option')
+        except Exception as e:
+            print(f'Error : {e}')
+
+    def lemmatization(self) -> str:
+        import nltk
+        from nltk.stem import WordNetLemmatizer
+        lemmatizer = WordNetLemmatizer()
+        self.data = lemmatizer.lemmatize(str(self.data))
+
+    def stemming(self) -> str:
+        import nltk
+        from nltk.stem import PorterStemmer,SnowballStemmer,LancasterStemmer
+        try:
+            options = int(input('''
+                    select option
+                    1.Porterstemmer - 1
+                    2.snowballstemmer - 2
+                    3.lancasterstemmer - 3'''))
+            if options == 1:
+                porter_stemmer = PorterStemmer()
+                self.data = porter_stemmer.stem(self.data)
+            elif options == 2:
+                snowball = SnowballStemmer('english')
+                self.data = snowball.stem(self.data)
+            elif options == 3:
+                lancaster = LancasterStemmer() 
+                self.data = lancaster.stem(self.data)
+            else:
+                raise ValueError("invalid option")
+        except Exception as e:
+            print(f'Error : {e}')
+
+                
 
 
 
